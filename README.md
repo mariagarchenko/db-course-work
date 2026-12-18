@@ -9,7 +9,7 @@
 1. Убедитесь, что PostgreSQL 17 установлен и запущен.
 2. Выполните одну команду в командной строке:
 
-   psql -v ON_ERROR_STOP=1 -f food_delivery_dump.sql postgres
+   psql -v ON_ERROR_STOP=1 -f m.garchenko.sql postgres
 
 3. База `food_delivery` создана и заполнена данными.
 
@@ -22,13 +22,13 @@
 
 3. Затем загрузите схему и данные:
 
-   docker exec -i food_delivery_db psql -U postgres -d food_delivery -f /dev/stdin < db/schema.sql
-   docker exec -i food_delivery_db psql -U postgres -d food_delivery -f /dev/stdin < db/seed.sql
+   docker exec -i food_delivery_db psql -U postgres -d food_delivery -f /dev/stdin < schema.sql
+   docker exec -i food_delivery_db psql -U postgres -d food_delivery -f /dev/stdin < seed.sql
 
 ## Структура проекта
 
 - `schema.sql` — схема БД (7 таблиц, ограничения, индексы)
 - `seed.sql` — тестовые данные
-- `food_delivery_dump.sql` — итоговый дамп базы
+- `m.garchenko.sql` — итоговый дамп базы
 - `queries/` — 10 запросов (4 простых, 3 средних, 3 сложных)
-- `docs/report.pdf` — итоговый отчёт
+- `docs/m.garchenko.pdf` — итоговый отчёт
